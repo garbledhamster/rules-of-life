@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rules</title>
+  <script defer src="./guide/kal-presentation.js"></script>
+  <script defer src="./guide/rules-guide.js"></script>
   <style>
     body {
       box-sizing: border-box;
@@ -20,7 +22,7 @@
     }
 
     main {
-      max-width: 42rem;
+      width: min(100%, 42rem);
       overflow-wrap: anywhere;
     }
 
@@ -48,18 +50,26 @@
         line-height: 1.35;
       }
     }
+
+    @media (max-width: 1000px) {
+      html[data-rules-tour] .rule-list {
+        margin-inline-start: clamp(4.375rem, 23vw, 6rem);
+      }
+    }
   </style>
 </head>
 <body>
-  <main>
+  <main id="rules">
     <h1>Rules</h1>
-    <p>Drink water. If you don't, you'll be tired.</p>
-    <p>Eat colors. Eat a variety of colored food. If you don't, you'll be tired.</p>
-    <p>Don't drink caffeine. If you do, you'll be tired.</p>
-    <p>Don't do drugs. If you do, you'll be tired.</p>
-    <p>Always look forward, or you'll get tired.</p>
-    <p>If you overreact a lot, people will get tired.</p>
-    <p class="meaning">When I say you'll get tired, I mean that if you keep doing something over and over, eventually you'll get physically tired, get tired of suffering, or get tired of not living up to your own expectations.</p>
+    <div class="rule-list">
+      <p id="drink-water">Drink water. If you don't, you'll be tired.</p>
+      <p id="eat-colors">Eat colors. Eat a variety of colored food. If you don't, you'll be tired.</p>
+      <p id="skip-caffeine">Don't drink caffeine. If you do, you'll be tired.</p>
+      <p id="skip-drugs">Don't do drugs. If you do, you'll be tired.</p>
+      <p id="look-forward">Always look forward, or you'll get tired.</p>
+      <p id="take-a-breath">If you overreact a lot, people will get tired.</p>
+    </div>
+    <p class="meaning">“Get tired” means that if you keep doing it over and over again, you'll eventually get tired. You'll either get physically tired, get tired of suffering, or get tired of not living up to your own expectations.</p>
   </main>
 </body>
 </html>

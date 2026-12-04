@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rules of Life</title>
+  <title>Rules</title>
   <style>
     body {
       box-sizing: border-box;
@@ -38,17 +38,28 @@
     p + p {
       margin-top: clamp(0.5rem, 2vh, 1rem);
     }
+
+    .meaning {
+      margin-top: clamp(0.875rem, 4vh, 2rem);
+    }
+
+    @media (max-height: 520px) {
+      body {
+        line-height: 1.35;
+      }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Rules of Life</h1>
+    <h1>Rules</h1>
     <p>Drink water. If you don't, you'll be tired.</p>
     <p>Eat colors. Eat a variety of colored food. If you don't, you'll be tired.</p>
     <p>Don't drink caffeine. If you do, you'll be tired.</p>
     <p>Don't do drugs. If you do, you'll be tired.</p>
-    <p>Always look forward. If you don't, you'll be tired.</p>
+    <p>Always look forward, or you'll get tired.</p>
     <p>If you overreact a lot, people will get tired.</p>
+    <p class="meaning">When I say you'll get tired, I mean that if you keep doing something over and over, eventually you'll get physically tired, get tired of suffering, or get tired of not living up to your own expectations.</p>
   </main>
 </body>
 </html>

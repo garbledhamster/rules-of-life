@@ -44,6 +44,10 @@ const edits = [
   ['o?.menu==="guides"&&!e.composedPath().includes(W)',
     'o?.menu==="guides"&&!o.globalEscape&&!e.composedPath().includes(W)'],
   ["if ($() || !copy) {", "if ($() || o?.instantCopy || !copy) {"],
+  ['"Kal motion"', 'm + " motion"'],
+  ['"Keep panel with Kal"', '"Keep panel with " + m'],
+  ['"Lock panel to Kal"', '"Lock panel to " + m'],
+  ['"The panel follows Kal."', '"The panel follows " + m + "."'],
 ];
 
 let themedPresentation = presentation;

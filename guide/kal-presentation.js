@@ -268,7 +268,7 @@ if (isBuilderGuide) try {
   if (Object.hasOwn(motionIcons, saved)) motionIconName = saved;
 } catch {}
 const guideMotion = isBuilderGuide && o.motionControl
-  ? guideIconButton("Kal motion", motionIconName, ht, "kal-guide-motion") : null;
+  ? guideIconButton(m + " motion", motionIconName, ht, "kal-guide-motion") : null;
 let guidePanelLocked = true;
 let guideHeader;
 function guideIconButton(label, icon, action, className = "") {
@@ -460,7 +460,7 @@ function makeGuideHeader() {
   Xt.mirrorFace(visor);
   name.append(portrait, O("span", "", o.pronouns ? m + " (" + o.pronouns + ")" : m));
   const controls = O("div", "kal-guide-tools");
-  const lock = guideIconButton("Keep panel with Kal", "lock-keyhole", () => {
+  const lock = guideIconButton("Keep panel with " + m, "lock-keyhole", () => {
     On();
     $t();
     guidePanelLocked = !guidePanelLocked;
@@ -474,8 +474,8 @@ function makeGuideHeader() {
     S.toggleAttribute("data-guide-unlocked", !locked);
     Gt(lock, {
       "aria-pressed":locked,
-      title:locked ? "Unlock and move panel" : "Lock panel to Kal",
-      "aria-description":locked ? "The panel follows Kal." : "Drag the header or press Alt and an arrow key here to move the panel."
+      title:locked ? "Unlock and move panel" : "Lock panel to " + m,
+      "aria-description":locked ? "The panel follows " + m + "." : "Drag the header or press Alt and an arrow key here to move the panel."
     });
     lock.replaceChildren(builderKalGuideIcon(locked ? "lock-keyhole" : "lock-keyhole-open"));
   }

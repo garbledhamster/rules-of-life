@@ -4,14 +4,21 @@
   const content = window.RulesGuideContent;
   if (!presentation || !root || !content) return;
 
+  const guideName = "Pyxida";
   const { rules, welcome, overview } = content;
   const targets = new Map(rules.map(({ id }) => [id, document.getElementById(id)]));
-  const groups = [["drink-water", "eat-colors", "skip-caffeine"], ["skip-drugs", "look-forward", "take-a-breath"]];
+  const groups = [
+    ["drink-water", "eat-colors", "skip-caffeine"],
+    ["skip-drugs", "look-forward", "take-a-breath"],
+    ["overindulge"],
+  ];
   const groupsByRule = new Map(groups.flatMap((group) => group.map((id) => [id, group])));
   let activeRule;
 
   function dockForRule({ target, viewport, dock }) {
-    const middleRule = targets.get(groupsByRule.get(target?.id)?.[1]);
+    const group = groupsByRule.get(target?.id);
+    if (!group) return null;
+    const middleRule = targets.get(group[Math.floor(group.length / 2)]);
     if (!middleRule) return null;
 
     const anchor = middleRule.getBoundingClientRect();
@@ -111,7 +118,7 @@
       running = false;
       voice.pause();
       showNotice(error.name === "NotAllowedError"
-        ? "Select the speaker to hear Kal."
+        ? `Select the speaker to hear ${guideName}.`
         : "Audio unavailable. You can still read along.");
       renderPlayback();
     }
@@ -190,7 +197,7 @@
 
   guide = presentation.mount({
     root,
-    name: "Kal",
+    name: guideName,
     // The portrait antenna extends above the panel. Give it room at the viewport edge.
     topInset: () => 24,
     tour: {
@@ -198,7 +205,7 @@
       launcherPrompt: "Walk through the rules",
       menu: "guides",
       welcome: welcome.text,
-      pronouns: "he/him",
+      pronouns: "she/they",
       motionControl: true,
       voiceControl: playback,
       voiceTip: notice,
@@ -258,6 +265,10 @@
     }
     .kal-widget[data-guide-list] .kal-bubble {
       box-shadow: inset 0 1px 0 #fff, 0 3px 0 #7442a638, 0 10px 22px #36204733;
+    }
+    .kal-widget .kal-guide-name {
+      min-width: 0;
+      white-space: normal;
     }
     .kal-widget .kal-guide-portrait {
       border-color: #bba4d7;

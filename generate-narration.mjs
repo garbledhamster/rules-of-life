@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import "./guide/rules-content.js";
 
 const dependencyRoot = process.argv[2];
@@ -12,7 +12,7 @@ if (!dependencyRoot) {
 }
 
 const requireKokoro = createRequire(join(dependencyRoot, "package.json"));
-const { KokoroTTS } = await import(requireKokoro.resolve("kokoro-js"));
+const { KokoroTTS } = await import(pathToFileURL(requireKokoro.resolve("kokoro-js")).href);
 const speaker = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
   dtype: "q8",
   device: "cpu",
@@ -20,6 +20,7 @@ const speaker = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-
 const { welcome, overview, rules } = globalThis.RulesGuideContent;
 const temporary = await mkdtemp(join(tmpdir(), "rules-voice-"));
 const output = fileURLToPath(new URL("./guide/voice/", import.meta.url));
+const ffmpeg = process.env.RULES_FFMPEG;
 
 try {
   await mkdir(output, { recursive: true });
@@ -32,7 +33,12 @@ try {
     const wave = join(temporary, id + ".wav");
     const speech = await speaker.generate(text, { voice: "af_heart", speed: 0.93 });
     await speech.save(wave);
-    execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "48000", wave, join(output, id + ".m4a")]);
+    const clip = join(output, id + ".m4a");
+    if (ffmpeg) {
+      execFileSync(ffmpeg, ["-y", "-v", "error", "-i", wave, "-c:a", "aac", "-b:a", "48k", clip]);
+    } else {
+      execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "48000", wave, clip]);
+    }
     console.log(id);
   }
 } finally {

@@ -38,6 +38,11 @@
       title: "If you overreact a lot, people will get tired",
       text: "When a conversation gets heated, take one breath before you answer or hit send. If you’re still worked up, take a few minutes and come back to it. People can get tired when every small problem turns into a big one.",
     },
+    {
+      id: "overindulge",
+      title: "Don’t overindulge",
+      text: "If you’re watching videos before bed, pick one and decide when you’ll stop. When it ends, put the tablet away. One more video can turn into five, and then you’re tired the next morning.",
+    },
   ];
 
   globalThis.RulesGuideContent = { welcome, overview, rules };

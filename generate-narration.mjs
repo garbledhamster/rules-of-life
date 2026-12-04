@@ -17,13 +17,18 @@ const speaker = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-
   dtype: "q8",
   device: "cpu",
 });
-const { overview, rules } = globalThis.RulesGuideContent;
+const { welcome, overview, rules } = globalThis.RulesGuideContent;
 const temporary = await mkdtemp(join(tmpdir(), "rules-voice-"));
 const output = fileURLToPath(new URL("./guide/voice/", import.meta.url));
 
 try {
   await mkdir(output, { recursive: true });
-  for (const { id, text } of [overview, ...rules]) {
+  const clips = [welcome, overview, ...rules];
+  const requested = process.argv.slice(3);
+  for (const id of requested) {
+    if (!clips.some(clip => clip.id === id)) throw new Error("Unknown narration ID " + id);
+  }
+  for (const { id, text } of clips.filter(clip => !requested.length || requested.includes(clip.id))) {
     const wave = join(temporary, id + ".wav");
     const speech = await speaker.generate(text, { voice: "af_heart", speed: 0.93 });
     await speech.save(wave);

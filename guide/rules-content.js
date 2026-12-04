@@ -1,5 +1,6 @@
 (() => {
   const introduction = "These are the rules of the game of life. Each one is a shortcut for remembering why a habit matters.";
+  const welcome = { id: "welcome", text: "What would you like to do?" };
   const overview = {
     id: "why-these-rules",
     title: "Why these rules?",
@@ -39,5 +40,5 @@
     },
   ];
 
-  globalThis.RulesGuideContent = { introduction, overview, rules };
+  globalThis.RulesGuideContent = { welcome, overview, rules };
 })();

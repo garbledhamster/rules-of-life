@@ -31,6 +31,15 @@ const edits = [
   [dockArgument, hostDockArgument],
   [bubbleCandidates, groupBubbleCandidates],
   [openingMessage, `o.menuIntro ?? (${openingMessage})`],
+  ["isGuide && j ? [] : o.journeys", "(isGuide || o.actions) && j ? [] : o.journeys"],
+  ["if (!isGuide) {\n    choices.append(transcript);", "if (!isGuide && !(j && o.actions)) {\n    choices.append(transcript);"],
+  ["const changeControls = !isGuide || ft.dataset.guideStop !== stop;",
+    "const changeControls = (!isGuide && !o.actions) || ft.dataset.guideStop !== stop;"],
+  ['addTourControl(it(hasNext ? "Next" : nextGuide ? "Next guide" : "Done", nextAction, "kal-primary"), "next");',
+    'addTourControl(it(hasNext ? "Next" : nextGuide ? "Next guide" : "Done", nextAction, "kal-primary"), "next");\n      o.actions?.(ft, dn, transcript);'],
+  ["L.append(i),$()){c.textContent=e,h.textContent=e;return}", "L.append(i),($()||o?.instantCopy)){c.textContent=e,h.textContent=e;return}"],
+  ['h&&(c||o.menu==="guides")&&!S.hidden&&Rn("next")',
+    'h&&(c||o.actions||o.menu==="guides")&&!S.hidden&&Rn("next")'],
 ];
 
 let themedPresentation = presentation;

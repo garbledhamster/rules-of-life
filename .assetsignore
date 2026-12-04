@@ -4,3 +4,12 @@
 /guide/*
 !/guide/kal-presentation.js
 !/guide/rules-guide.js
+!/fonts/
+/fonts/*
+!/fonts/space-mono-400.woff2
+!/fonts/space-mono-700.woff2
+!/fonts/OFL-Space-Mono.txt
+!/guide/rules-content.js
+!/guide/voice/
+/guide/voice/*
+!/guide/voice/*.m4a

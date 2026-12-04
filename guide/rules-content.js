@@ -43,6 +43,11 @@
       title: "Don’t overindulge",
       text: "If you’re watching videos before bed, pick one and decide when you’ll stop. When it ends, put the tablet away. One more video can turn into five, and then you’re tired the next morning.",
     },
+    {
+      id: "socialize",
+      title: "Make time for people and time for yourself",
+      text: "If you’ve been on your own a lot, ask a friend to go for a walk. If you’ve been around people all week, leave an evening open for yourself. Pay attention to how you feel after each.",
+    },
   ];
 
   globalThis.RulesGuideContent = { welcome, overview, rules };

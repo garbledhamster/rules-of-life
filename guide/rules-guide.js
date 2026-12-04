@@ -10,7 +10,7 @@
   const groups = [
     ["drink-water", "eat-colors", "skip-caffeine"],
     ["skip-drugs", "look-forward", "take-a-breath"],
-    ["overindulge"],
+    ["overindulge", "socialize"],
   ];
   const groupsByRule = new Map(groups.flatMap((group) => group.map((id) => [id, group])));
   let activeRule;

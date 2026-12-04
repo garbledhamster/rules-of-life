@@ -48,6 +48,11 @@
       title: "Make time for people and time for yourself",
       text: "If you’ve been on your own a lot, ask a friend to go for a walk. If you’ve been around people all week, leave an evening open for yourself. Pay attention to how you feel after each.",
     },
+    {
+      id: "others-suffering",
+      title: "Think about other people’s suffering a little",
+      text: "If a friend is having a hard time, think about one small thing you could do. You could send them a message to see how they’re doing. Then get back to what you were doing. If you keep thinking about it all day, you’ll get tired.",
+    },
   ];
 
   globalThis.RulesGuideContent = { welcome, overview, rules };
